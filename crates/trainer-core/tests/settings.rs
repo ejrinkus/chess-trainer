@@ -1,7 +1,7 @@
-use trainer_core::trainer::{Theme, Trainer};
+use trainer_core::trainer::{TextSize, Theme, Trainer};
 
 #[test]
-fn the_theme_is_remembered_and_keeps_other_settings() {
+fn settings_are_remembered_and_keep_the_engine() {
     let dir = std::env::temp_dir().join(format!("chess-trainer-settings-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("settings.toml");
@@ -10,11 +10,14 @@ fn the_theme_is_remembered_and_keeps_other_settings() {
 
     let trainer = Trainer::new(Some(dir.clone()));
     assert_eq!(trainer.settings().theme, Theme::System);
+    assert_eq!(trainer.settings().text_size, TextSize::Small);
     trainer.set_theme(Theme::Dark).unwrap();
+    trainer.set_text_size(TextSize::ExtraLarge).unwrap();
 
     let relaunched = Trainer::new(Some(dir.clone()));
     let saved = std::fs::read_to_string(&file).unwrap();
     std::fs::remove_dir_all(&dir).unwrap();
     assert_eq!(relaunched.settings().theme, Theme::Dark);
+    assert_eq!(relaunched.settings().text_size, TextSize::ExtraLarge);
     assert!(saved.contains("/my/engine"), "{saved}");
 }

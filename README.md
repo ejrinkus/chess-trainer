@@ -10,7 +10,7 @@ live feedback on your moves and hints that explain themselves.
   an explanation on why the move is preferred, and a description of your current goal based on the
   current stage of the game.
 - **Feedback:** a rating for each move as you play (optional), and a full review.
-- **Settings:** modify app settings, which are persisted across launches.
+- **Settings:** theme (light, dark or system) and text size.
   - **Theme**: light, dark, or follow the system settings
 
 ## Setup

@@ -6,14 +6,14 @@
 use std::sync::Arc;
 
 use serde::Serialize;
-use tauri::{AppHandle, Manager, State};
+use tauri::{AppHandle, Manager, State, WebviewWindow};
 use trainer_core::{
     Error,
     coach::{Hint, MoveReview, Summary},
     engine::EngineInfo,
     session::GameView,
     setup::SetupCheck,
-    trainer::{CatalogView, SettingsView, Theme, Trainer, TrainingOptions},
+    trainer::{CatalogView, SettingsView, TextSize, Theme, Trainer, TrainingOptions},
 };
 
 #[derive(Serialize)]
@@ -67,6 +67,19 @@ fn settings(trainer: App) -> SettingsView {
 #[tauri::command]
 fn set_theme(trainer: App, theme: Theme) -> Reply<()> {
     Ok(trainer.set_theme(theme)?)
+}
+
+/// Enlarges the whole interface, so that buttons and spacing grow with the text.
+fn apply_text_size(window: &WebviewWindow, size: TextSize) {
+    if let Err(e) = window.set_zoom(size.zoom()) {
+        eprintln!("couldn't change the text size: {e}");
+    }
+}
+
+#[tauri::command]
+fn set_text_size(window: WebviewWindow, trainer: App, size: TextSize) -> Reply<()> {
+    apply_text_size(&window, size);
+    Ok(trainer.set_text_size(size)?)
 }
 
 #[tauri::command]
@@ -143,13 +156,18 @@ fn main() {
     tauri::Builder::default()
         .setup(|app| {
             let config_dir = app.path().app_config_dir().ok();
-            app.manage(Arc::new(Trainer::new(config_dir)));
+            let trainer = Trainer::new(config_dir);
+            if let Some(window) = app.get_webview_window("main") {
+                apply_text_size(&window, trainer.settings().text_size);
+            }
+            app.manage(Arc::new(trainer));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
             catalog,
             settings,
             set_theme,
+            set_text_size,
             engine_info,
             set_engine,
             start_game,

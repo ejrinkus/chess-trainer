@@ -84,6 +84,7 @@ pub struct TrainingOptions {
 #[serde(default)]
 struct Settings {
     theme: Theme,
+    text_size: TextSize,
     engine_path: Option<PathBuf>,
 }
 
@@ -97,10 +98,33 @@ pub enum Theme {
     Dark,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum TextSize {
+    #[default]
+    Small,
+    Medium,
+    Large,
+    ExtraLarge,
+}
+
+impl TextSize {
+    /// How much to enlarge the interface.
+    pub fn zoom(self) -> f64 {
+        match self {
+            TextSize::Small => 1.0,
+            TextSize::Medium => 1.15,
+            TextSize::Large => 1.3,
+            TextSize::ExtraLarge => 1.5,
+        }
+    }
+}
+
 /// The settings shown on the Settings screen.
 #[derive(Debug, Clone, Serialize)]
 pub struct SettingsView {
     pub theme: Theme,
+    pub text_size: TextSize,
 }
 
 /// An engine process that is started on first use and restarted after a failure.
@@ -205,13 +229,19 @@ impl Trainer {
     // --- Settings ---------------------------------------------------------
 
     pub fn settings(&self) -> SettingsView {
+        let settings = lock(&self.settings);
         SettingsView {
-            theme: lock(&self.settings).theme,
+            theme: settings.theme,
+            text_size: settings.text_size,
         }
     }
 
     pub fn set_theme(&self, theme: Theme) -> Result<()> {
         self.change_settings(|s| s.theme = theme)
+    }
+
+    pub fn set_text_size(&self, size: TextSize) -> Result<()> {
+        self.change_settings(|s| s.text_size = size)
     }
 
     /// Applies a change right away and saves it for the next launch.

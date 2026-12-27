@@ -32,8 +32,11 @@ export interface Catalog {
 
 export type Theme = "system" | "light" | "dark";
 
+export type TextSize = "small" | "medium" | "large" | "extra-large";
+
 export interface Settings {
   theme: Theme;
+  text_size: TextSize;
 }
 
 export interface EngineInfo {
@@ -121,6 +124,7 @@ export const api = {
   catalog: () => invoke<Catalog>("catalog"),
   settings: () => invoke<Settings>("settings"),
   setTheme: (theme: Theme) => invoke<void>("set_theme", { theme }),
+  setTextSize: (size: TextSize) => invoke<void>("set_text_size", { size }),
   engineInfo: () => invoke<EngineInfo>("engine_info"),
   setEngine: (path: string) => invoke<EngineInfo>("set_engine", { path }),
   startGame: () => invoke<Game>("start_game"),
