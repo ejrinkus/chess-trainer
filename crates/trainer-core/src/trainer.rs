@@ -85,6 +85,7 @@ pub struct TrainingOptions {
 struct Settings {
     theme: Theme,
     text_size: TextSize,
+    window_size: Option<(i32, i32)>,
     engine_path: Option<PathBuf>,
 }
 
@@ -242,6 +243,18 @@ impl Trainer {
 
     pub fn set_text_size(&self, size: TextSize) -> Result<()> {
         self.change_settings(|s| s.text_size = size)
+    }
+
+    /// Width and height of the window, if the app saved them here.
+    pub fn window_size(&self) -> Option<(i32, i32)> {
+        lock(&self.settings).window_size
+    }
+
+    pub fn set_window_size(&self, size: (i32, i32)) -> Result<()> {
+        if self.window_size() == Some(size) {
+            return Ok(());
+        }
+        self.change_settings(|s| s.window_size = Some(size))
     }
 
     /// Applies a change right away and saves it for the next launch.

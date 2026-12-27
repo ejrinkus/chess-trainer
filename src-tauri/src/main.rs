@@ -5,11 +5,14 @@
 
 #[cfg(target_os = "linux")]
 mod titlebar;
+#[cfg(target_os = "linux")]
+mod window_size;
 
 use std::sync::Arc;
 
 use serde::Serialize;
 use tauri::{AppHandle, Manager, State, WebviewWindow};
+use tauri_plugin_window_state::StateFlags;
 use trainer_core::{
     Error,
     coach::{Hint, MoveReview, Summary},
@@ -156,7 +159,15 @@ fn exit(app: AppHandle) {
 }
 
 fn main() {
+    // Wayland doesn't let apps place their own windows, so there the position is ignored.
+    let mut remembered = StateFlags::SIZE | StateFlags::MAXIMIZED | StateFlags::POSITION;
+    // See the window_size module.
+    remembered.set(StateFlags::SIZE, !cfg!(target_os = "linux"));
+    let remember_window = tauri_plugin_window_state::Builder::default()
+        .with_state_flags(remembered)
+        .build();
     tauri::Builder::default()
+        .plugin(remember_window)
         .setup(|app| {
             #[cfg(target_os = "linux")]
             titlebar::show_window_buttons();
@@ -165,6 +176,8 @@ fn main() {
             let trainer = Trainer::new(config_dir);
             if let Some(window) = app.get_webview_window("main") {
                 apply_text_size(&window, trainer.settings().text_size);
+                #[cfg(target_os = "linux")]
+                window_size::restore(&window, &trainer)?;
             }
             app.manage(Arc::new(trainer));
             Ok(())
@@ -189,6 +202,12 @@ fn main() {
             summary,
             exit
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Chess Trainer");
+        .build(tauri::generate_context!())
+        .expect("error while starting Chess Trainer")
+        .run(|_app, _event| {
+            #[cfg(target_os = "linux")]
+            if let tauri::RunEvent::Exit = _event {
+                window_size::save(_app, &_app.state::<Arc<Trainer>>());
+            }
+        });
 }
