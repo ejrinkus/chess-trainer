@@ -1,0 +1,55 @@
+kind = "endgame"
+title = "Two bishops"
+summary = "Build a moving wall with the bishops, and mate in a corner."
+order = 4
+student = "white"
+max_moves = 19
+
+plan = [
+  "Put the bishops side by side in the middle. Together they cover two neighboring diagonals, a wall the king can't cross.",
+  "Bring your king up next to them. The bishops can't push the king back without it.",
+  "Move the wall forward one diagonal at a time, using your king to take away squares.",
+  "Once the king is on the edge, steer it into a corner. Mate can only be forced there.",
+  "Put your king a knight's move from the corner (g6 for a king on h8).",
+  "Finish with two or three bishop checks in a row. Waste a move first if the timing is off, and watch for stalemate.",
+]
+
+positions = [
+  { name = "Open board", fen = "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1" },
+  { name = "King on the edge", fen = "4k3/8/4K3/3BB3/8/8/8/8 w - - 0 1" },
+  { name = "Finish in the corner", fen = "5k2/8/6K1/8/4BB2/8/8/8 w - - 0 1" },
+]
+
+[[phases]]
+title = "Bishop under attack"
+advice = "Move the bishop away along a diagonal it already controls, or protect it with your king. Losing either bishop means a draw."
+when = { loose_piece = true }
+
+[[phases]]
+title = "Finish in the corner"
+advice = "Keep your king a knight's move from the corner. One bishop takes the escape square, then the bishops check one after the other. If a check would come too early, make a waiting move that still leaves the king a square."
+when = { edge_distance_max = 0, corner_distance_max = 1, king_distance_max = 2 }
+
+[[phases]]
+title = "Bring the king to the corner"
+advice = "The enemy king is where you want it. Use the bishops to keep it there, and walk your king to a square a knight's move from the corner. Leave the enemy king a square to move to, or it's stalemate."
+when = { edge_distance_max = 0, corner_distance_max = 1 }
+
+[[phases]]
+title = "Steer towards a corner"
+advice = "The king is stuck on the edge. Take away the squares on one side with a bishop and your king, so it can only shuffle towards the corner."
+when = { edge_distance_max = 0 }
+
+[[phases]]
+title = "Build the wall and bring your king"
+advice = "You have two jobs, in whichever order is safe. Place your bishops next to each other, where they control two neighboring diagonals the king can't cross. And walk your king up beside them, because they can't push the enemy king back alone."
+when = { bishops_adjacent = false, king_distance_min = 3 }
+
+[[phases]]
+title = "Bring the king up"
+advice = "The bishops hold the wall by themselves for now. Use the time to walk your king next to them, because the next step needs all three pieces."
+when = { king_distance_min = 3 }
+
+[[phases]]
+title = "Push the wall forward"
+advice = "Let your king take squares in front of the enemy king, then move the bishops up a diagonal. When no push works, make a waiting move with a bishop along its diagonal and let the king give way."

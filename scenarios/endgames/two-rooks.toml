@@ -1,0 +1,32 @@
+kind = "endgame"
+title = "Two rooks"
+summary = "The ladder: two rooks walk the king to the edge without any help."
+order = 1
+student = "white"
+max_moves = 7
+
+plan = [
+  "Use one rook to guard a rank (or file), so the king can't cross it.",
+  "Check with the other rook on the next rank. The king has to step back.",
+  "Repeat, one rank at a time, until the king runs out of board.",
+  "If the king attacks a rook, slide that rook along its rank to the far side.",
+]
+
+positions = [
+  { name = "Open board", fen = "8/8/8/4k3/8/8/8/R3K2R w - - 0 1" },
+  { name = "Ladder ready", fen = "8/8/3k4/8/1R6/R7/8/6K1 w - - 0 1" },
+]
+
+[[phases]]
+title = "Rook under attack"
+advice = "Slide the attacked rook along its rank to the far side of the board. It keeps guarding the same rank from a safe distance."
+when = { loose_piece = true }
+
+[[phases]]
+title = "The last rung"
+advice = "The king is on the edge. Hold the rank next to it with one rook and check along the edge with the other."
+when = { edge_distance_max = 0 }
+
+[[phases]]
+title = "Climb the ladder"
+advice = "One rook guards a rank while the other checks on the next one. The rooks take turns, and the king loses a rank each time."

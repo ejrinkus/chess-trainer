@@ -1,0 +1,15 @@
+[package]
+name = "trainer-core"
+description = "Rules, scenarios, engine control and coaching for chess-trainer (no UI code)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+fastrand = "2.5.0"
+include_dir = "0.7.4"
+serde = { version = "1.0.230", features = ["derive"] }
+shakmaty = "0.31.0"
+thiserror = "2.0.24"
+toml = "1.2.3"

@@ -1,0 +1,38 @@
+kind = "endgame"
+title = "Queen"
+summary = "Quick to win, and easy to spoil with stalemate."
+order = 3
+student = "white"
+max_moves = 10
+
+plan = [
+  "Put the queen a knight's move away from the king. That shrinks its box without giving checks.",
+  "Follow the king: copy its moves with the queen until it reaches the edge.",
+  "Stop as soon as the king is on the edge with two squares to shuffle between.",
+  "Walk your own king over, then mate with the queen right next to the enemy king.",
+  "Before every quiet move, check that the king still has a legal square.",
+]
+
+positions = [
+  { name = "Open board", fen = "8/8/8/4k3/8/8/8/3QK3 w - - 0 1" },
+  { name = "King on the edge", fen = "4k3/1Q6/8/8/8/8/8/4K3 w - - 0 1" },
+]
+
+[[phases]]
+title = "Queen under attack"
+advice = "Move the queen to a safe square a knight's move from the enemy king."
+when = { loose_piece = true }
+
+[[phases]]
+title = "Mate"
+advice = "Your king is close enough to protect the queen. Look for a protected queen move right next to the enemy king, or a check along the edge."
+when = { edge_distance_max = 0, king_distance_max = 2 }
+
+[[phases]]
+title = "Leave the queen, bring the king"
+advice = "The king is on the edge. Keep the queen where it holds it there with at least one free square, and walk your king over. Moving the queen closer now risks stalemate."
+when = { edge_distance_max = 0 }
+
+[[phases]]
+title = "Shrink the box"
+advice = "Keep the queen a knight's move from the enemy king. Checks aren't needed: taking squares away is what pushes it to the edge."

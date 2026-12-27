@@ -1,0 +1,50 @@
+kind = "opener"
+title = "Italian Game"
+summary = "Quick development, with the bishop aimed at f7."
+order = 1
+student = "white"
+
+plan = [
+  "Castle early and keep your bishop on the diagonal towards f7.",
+  "Prepare or play d4 to open the center when your pieces are ready.",
+  "In the slow lines, bring the knight from b1 to d2, f1 and g3, towards the enemy king.",
+]
+
+[[lines]]
+name = "Giuoco Piano, main line"
+summary = "You get an open center and active pieces. Black's pawn on d5 is gone, and your d4 pawn is both a strength and a target."
+moves = "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5"
+
+[[lines]]
+name = "Giuoco Pianissimo"
+summary = "The quiet modern line. Nobody trades yet, and both sides improve their pieces before opening the center."
+moves = "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3"
+
+[[lines]]
+name = "Two Knights Defense, quiet line"
+summary = "Black attacked e4 at once. You protected it, castled, and kept the option of d4."
+moves = "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3"
+
+[notes]
+"e4" = "Takes the center and opens lines for the bishop and queen."
+"e4 e5" = "Black claims an equal share of the center."
+"e4 e5 Nf3" = "Develops a piece and attacks the e5 pawn right away."
+"e4 e5 Nf3 Nc6 Bc4" = "This move defines the Italian. The bishop points at f7, which only the black king protects."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3" = "Prepares d4, so that you can recapture with a pawn and own the center."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6" = "Black attacks e4, asking what you'll do about the center."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4" = "Strikes in the center and gains time by attacking the bishop on c5."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4" = "Recaptures with a pawn. You now have pawns on d4 and e4, and the bishop has to move."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2" = "Blocks the check with a developing move, and offers a trade."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2" = "Recaptures with a developing move that also protects e4."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5" = "Black must break your center before it starts rolling."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5" = "Trades before the pawn can take on c4 or e4. Your isolated d4 pawn gives you space and open files."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3" = "Protects e4 calmly. You keep c3 and d4 as a later plan."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O" = "Gets the king safe before the center opens."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1" = "Supports e4 and frees f1 for the knight's trip from b1 to d2, f1 and g3."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3" = "Steps back before Black can gain time with ...Na5 or ...b5, and stays on its diagonal."
+"e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 h3" = "Stops ...Bg4 and ...Ng4, so your pieces can regroup in peace."
+"e4 e5 Nf3 Nc6 Bc4 Nf6" = "The Two Knights: Black counterattacks e4 instead of copying you."
+"e4 e5 Nf3 Nc6 Bc4 Nf6 d3" = "Protects e4 solidly. The sharp choice is Ng5, but this keeps control."
+"e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O" = "Gets the king safe first. The center can wait."
+"e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1" = "Gives e4 extra support and clears f1 for a knight."
+"e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O Re1 d6 c3" = "Makes a home for the bishop on c2 and prepares d4."

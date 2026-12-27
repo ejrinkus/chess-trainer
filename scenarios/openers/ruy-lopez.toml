@@ -1,0 +1,51 @@
+kind = "opener"
+title = "Ruy Lopez"
+summary = "Pressure on e5 that lasts into the middlegame."
+order = 4
+student = "white"
+
+plan = [
+  "Build the center with c3 and d4.",
+  "Bring the knight from b1 to d2, f1 and g3.",
+  "Keep the light-squared bishop. From c2 it supports e4 and an attack on the king.",
+]
+
+[[lines]]
+name = "Closed Ruy Lopez"
+summary = "The classic position. You are ready for d4 with everything protected."
+moves = "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3"
+
+[[lines]]
+name = "Berlin Defense"
+summary = "The queens are off early. Black's king can't castle, and you have a healthy kingside pawn majority."
+moves = "e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3"
+
+[[lines]]
+name = "Exchange Variation"
+summary = "Black has the two bishops but doubled c-pawns. If all pieces were traded, your extra kingside pawn would win."
+moves = "e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1"
+
+[notes]
+"e4" = "Takes the center and opens lines for the bishop and queen."
+"e4 e5 Nf3" = "Develops a piece and attacks the e5 pawn right away."
+"e4 e5 Nf3 Nc6 Bb5" = "Puts pressure on the knight that protects e5. This is the Ruy Lopez."
+"e4 e5 Nf3 Nc6 Bb5 a6" = "Black asks the bishop to decide: trade or retreat."
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4" = "Keeps the pressure. Taking on c6 and then e5 doesn't win a pawn, because of ...Qd4."
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O" = "Castles and lets Black take e4, because the open e-file would then favor you."
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1" = "Protects e4, so the threat to win the e5 pawn becomes real."
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3" = "Retreats to a diagonal that points at f7."
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3" = "Prepares d4 and gives the bishop a retreat on c2."
+"e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3" = "Stops ...Bg4, which would pin the knight and weaken your grip on d4."
+"e4 e5 Nf3 Nc6 Bb5 Nf6" = "The Berlin. Black ignores the pressure and attacks e4."
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O" = "Offers the e4 pawn. You'll get it back with better development."
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4" = "Opens the center while Black's king is still on e8."
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6" = "The bishop is attacked, so trade it and double Black's pawns."
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5" = "Wins the pawn back and attacks the knight again."
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+" = "Trades queens and takes away Black's right to castle."
+"e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3" = "Develops. Your plan is to use the extra pawn on the kingside."
+"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6" = "Gives up the bishop to damage Black's pawns for the whole game."
+"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O" = "Now e5 really is in danger. If Black answers Nxe5 by regaining the pawn on e4 with the queen, a rook on e1 pins it."
+"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4" = "Opens the center. Trades bring you closer to a favorable pawn ending."
+"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4" = "Recaptures with a centralized knight."
+"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3" = "Steps away and offers a queen trade, which suits your better pawns."
+"e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 O-O f6 d4 exd4 Nxd4 c5 Nb3 Qxd1 Rxd1" = "Takes over the open d-file with the rook."

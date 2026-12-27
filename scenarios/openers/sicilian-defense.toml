@@ -1,0 +1,48 @@
+kind = "opener"
+title = "Sicilian Defense"
+summary = "Fight for the win as Black with an unbalanced center."
+order = 2
+student = "black"
+
+plan = [
+  "Use the half-open c-file: a rook belongs on c8.",
+  "Look for the freeing move ...d5. If it works, you usually stand well.",
+  "Expect White to attack your king. Your counterplay is on the queenside.",
+]
+
+[[lines]]
+name = "Najdorf Variation"
+summary = "You took space with ...e5 and accepted a backward d6 pawn in return for active pieces."
+moves = "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6"
+
+[[lines]]
+name = "Dragon Variation"
+summary = "Your bishop on g7 looks down the long diagonal. White will castle queenside and attack with the h-pawn, so be quick on the c-file."
+moves = "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6"
+
+[[lines]]
+name = "Alapin Variation"
+summary = "White avoided the open Sicilian. You hit the center at once and got easy development."
+moves = "e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6"
+
+[notes]
+"e4" = "White takes the center and opens lines."
+"e4 c5" = "Fights for d4 from the side. If White plays d4, you trade a wing pawn for a center pawn."
+"e4 c5 Nf3 d6" = "Controls e5 and prepares ...Nf6 without fear of e5."
+"e4 c5 Nf3 d6 d4 cxd4" = "Trades your c-pawn for White's d-pawn. You now have two center pawns to White's one."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6" = "Develops and attacks e4, which makes White block the c-pawn with Nc3."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6" = "The Najdorf move. It keeps White's pieces off b5 and prepares ...e5 or ...b5."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5" = "Gains space and pushes the knight away. Thanks to ...a6, it can't jump to b5."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6" = "Develops and covers d5, the square White would love to use."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6" = "The Dragon. The bishop is heading for g7 and the long diagonal."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7" = "Puts the bishop on its best diagonal. Never play ...Ng4 before this, because Bb5+ is awkward."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3" = "White stops ...Ng4 and prepares Qd2 with queenside castling."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O" = "Gets the king to safety before the center opens."
+"e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6" = "Develops and puts pressure on d4, together with the bishop on g7."
+"e4 c5 c3" = "The Alapin: White wants d4 with a pawn recapture."
+"e4 c5 c3 Nf6" = "Attacks e4 straight away. White can't protect it with Nc3, because a pawn is there."
+"e4 c5 c3 Nf6 e5 Nd5" = "A strong central square. White can't chase the knight with Nc3."
+"e4 c5 c3 Nf6 e5 Nd5 d4 cxd4" = "Opens the c-file and gives White a center you can attack."
+"e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6" = "Develops and adds pressure on d4 and e5."
+"e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6" = "Attacks e5 right away, before White can support it comfortably."
+"e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3 Nc6 cxd4 d6 Bc4 Nb6" = "Sidesteps the bishop and attacks it at the same time."

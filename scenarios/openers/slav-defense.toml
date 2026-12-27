@@ -1,0 +1,48 @@
+kind = "opener"
+title = "Slav Defense"
+summary = "Hold d5 with a pawn and keep the light-squared bishop free."
+order = 5
+student = "black"
+
+plan = [
+  "Develop the light-squared bishop to f5 or g4 before playing ...e6.",
+  "Look for the freeing moves ...c5 or ...e5 once your pieces are out.",
+  "If White gives up the bishop pair or weakens b4, make use of it.",
+]
+
+[[lines]]
+name = "Main line"
+summary = "Your bishop got out before ...e6, and b4 is a permanent home for your pieces because of White's a4."
+moves = "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O"
+
+[[lines]]
+name = "Quiet line with e3"
+summary = "White traded a knight for your bishop. In return, your h-file is open and your position is very solid."
+moves = "d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6"
+
+[[lines]]
+name = "Exchange Variation"
+summary = "A symmetrical position. Your bishop is already outside the pawn chain, so you have no bad piece."
+moves = "d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6"
+
+[notes]
+"d4" = "White takes the center with a pawn the queen already protects."
+"d4 d5" = "Takes an equal share of the center and stops e4."
+"d4 d5 c4" = "The Queen's Gambit: White offers a wing pawn to lure your d-pawn away."
+"d4 d5 c4 c6" = "Protects d5 with a pawn. Unlike ...e6, this keeps the c8 bishop's diagonal open."
+"d4 d5 c4 c6 Nf3 Nf6" = "Develops and protects d5 again."
+"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4" = "Takes now, when White can't win the pawn back immediately and ...b5 is a threat."
+"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4" = "White stops ...b5, but weakens the b4 square."
+"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5" = "Develops the bishop before ...e6 shuts it in, and makes e4 harder for White."
+"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6" = "The bishop is out, so this pawn move is fine now. It opens the way for the other bishop."
+"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4" = "Uses the hole on b4 that White's a4 left behind, and fights for e4."
+"d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O" = "Gets the king safe. Next come ...Nbd7 and a break with ...c5 or ...e5."
+"d4 d5 c4 c6 Nf3 Nf6 e3 Bf5" = "White shut in the c1 bishop, so bring yours out while you can."
+"d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6" = "Supports d5 and frees the f8 bishop, with the other one already outside."
+"d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6" = "Lets White trade, because recapturing opens the h-file for your rook."
+"d4 d5 c4 c6 Nf3 Nf6 e3 Bf5 Nc3 e6 Nh4 Bg6 Nxg6 hxg6" = "Recaptures towards the center and opens the h-file."
+"d4 d5 c4 c6 cxd5 cxd5" = "Keeps a pawn in the center, with a symmetrical structure."
+"d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6" = "Develops and protects d5."
+"d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6" = "The best square for this knight, now that the c-pawn is gone."
+"d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5" = "Matches White's bishop, and gets yours out before ...e6."
+"d4 d5 c4 c6 cxd5 cxd5 Nc3 Nf6 Nf3 Nc6 Bf4 Bf5 e3 e6" = "Completes the pawn structure and lets the last bishop out."

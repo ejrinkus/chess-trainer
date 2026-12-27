@@ -1,0 +1,47 @@
+kind = "endgame"
+title = "Bishop and knight"
+summary = "The hardest basic mate: it only works in the corners your bishop controls."
+order = 5
+student = "white"
+max_moves = 33
+# The enemy king can only be mated in a corner of the bishop's color.
+corners = "bishop-color"
+
+plan = [
+  "Bring all three pieces to the center and push the king to the edge. This part is mostly natural moves.",
+  "The king will run to a corner your bishop can't control. That's expected.",
+  "Drive it along the edge to the other corner. The knight traces a W shape (for example f7, e5, d7, c5, b7).",
+  "The bishop guards the squares the knight can't, and your king stays two ranks from the edge.",
+  "Mate in the bishop's corner, usually with the bishop, after a knight check.",
+]
+
+positions = [
+  { name = "Open board", fen = "8/8/8/4k3/8/8/8/2B1K1N1 w - - 0 1" },
+  { name = "King in the wrong corner", fen = "6k1/5N2/5K2/8/4B3/8/8/8 w - - 0 1" },
+  { name = "Halfway along the edge", fen = "3k4/8/2K5/3N4/2B5/8/8/8 w - - 0 1" },
+  { name = "Finish in the right corner", fen = "1k6/8/1K2B3/2N5/8/8/8/8 w - - 0 1" },
+]
+
+[[phases]]
+title = "Piece under attack"
+advice = "Move or protect the piece that's attacked. Losing either one means a draw. The knight and bishop are safest when your king stands next to them."
+when = { loose_piece = true }
+
+[[phases]]
+title = "Finish in the right corner"
+advice = "The king is near a corner your bishop controls. Take its last squares with king and knight, leave it one move so it isn't stalemate, then check with the knight and mate with the bishop."
+when = { edge_distance_max = 0, corner_distance_max = 2, king_distance_max = 2 }
+
+[[phases]]
+title = "Drive it to the right corner"
+advice = "Move the king along the edge towards the corner of your bishop's color. The knight follows a W path, the bishop closes the escape squares, and your king keeps pace two ranks away."
+when = { edge_distance_max = 0 }
+
+[[phases]]
+title = "Centralize everything"
+advice = "Bring your king towards the middle, and place the knight and bishop so they cover squares of different colors next to it."
+when = { king_distance_min = 3 }
+
+[[phases]]
+title = "Push to the edge"
+advice = "Take squares away with king, knight and bishop together. The knight covers squares of one color while the bishop covers the other, so aim for a net without gaps."

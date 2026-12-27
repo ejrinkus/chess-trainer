@@ -1,0 +1,43 @@
+kind = "endgame"
+title = "Queen vs. rook"
+summary = "Force the rook away from its king, then fork it."
+order = 6
+student = "white"
+max_moves = 35
+
+plan = [
+  "Use checks and your king to push the enemy king to the edge. The rook will stay beside it.",
+  "Aim for the key position: your king and queen close in, the enemy king and rook on the edge, and your opponent to move.",
+  "If it's your move there, lose a move with the queen (a triangle of checks) to pass the turn.",
+  "The rook then has to leave its king. Find the check that attacks both.",
+  "After winning the rook, mate with king and queen.",
+]
+
+positions = [
+  { name = "Open board", fen = "8/8/3r4/3k4/8/8/8/Q3K3 w - - 0 1" },
+  { name = "The key position", fen = "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1" },
+]
+
+[[phases]]
+title = "Rook won: mate with the queen"
+advice = "Now it's king and queen against king. Push the king to the edge, bring your king, and don't stalemate."
+when = { enemy_pieces_max = 0 }
+
+[[phases]]
+title = "Queen under attack"
+advice = "Move the queen, ideally with check, so the rook doesn't get time to regroup."
+when = { loose_piece = true }
+
+[[phases]]
+title = "Separate king and rook"
+advice = "The king is on the edge and the rook has to stay close. Look for checks that fork them. If there are none, make a queen move that hands over the turn: any rook move away should then allow a fork."
+when = { edge_distance_max = 0, king_distance_max = 3 }
+
+[[phases]]
+title = "Bring the king"
+advice = "The queen can't do this alone. Bring your king closer while the queen keeps the enemy king from running to the center."
+when = { king_distance_min = 3 }
+
+[[phases]]
+title = "Push to the edge"
+advice = "Take squares away with king and queen together. Check when it forces the king back, and stay out of the rook's checks and pins."

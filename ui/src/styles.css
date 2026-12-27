@@ -1,0 +1,121 @@
+:root {
+  color-scheme: light dark;
+  --ground: light-dark(#f4f1ea, #1c211e);
+  --surface: light-dark(#fffdf8, #262c28);
+  --ink: light-dark(#232824, #e9e6dd);
+  --muted: light-dark(#5e665f, #a5aea6);
+  --line: light-dark(#d8d3c6, #3d4640);
+  --accent: light-dark(#2f6b4a, #7cc39a);
+  --on-accent: light-dark(#ffffff, #14211a);
+  --good: light-dark(#2f6b4a, #7cc39a);
+  --warn: light-dark(#8a5a00, #e6b455);
+  --bad: light-dark(#a8322a, #f08a80);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+
+/* An explicit theme. This has to be set here rather than from script, because the
+   build rewrites light-dark() based on the color-scheme rules it finds. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h2 { font-size: 1.05rem; line-height: 1.3; }
+h3 { font-size: 0.95rem; }
+code, pre { font-size: 0.9em; }
+pre { white-space: pre-wrap; margin: 0; }
+.muted { color: var(--muted); }
+.error { color: var(--bad); }
+
+button, select, input[type="text"] {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.quiet { background: none; border-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); }
+.bar h1 { font-size: 1.15rem; }
+
+.menu { min-height: 100vh; display: grid; place-content: center; gap: 2rem; text-align: center; }
+.menu h1 { font-size: 2.5rem; line-height: 1.1; }
+.menu nav { display: grid; gap: 0.75rem; }
+button.big { font-size: 1.2rem; padding: 0.7rem 5rem; }
+
+.page { max-width: 66rem; margin: 0 auto; padding: 1.25rem 1rem 2rem; display: grid; gap: 1.25rem; }
+.page.narrow { max-width: 40rem; }
+.groups { display: grid; gap: 2rem; }
+.cards { list-style: none; padding: 0; margin-top: 0.75rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+.card { width: 100%; height: 100%; text-align: left; display: grid; align-content: start; gap: 0.2rem; padding: 0.8rem 1rem; }
+.card span { color: var(--muted); }
+
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.row input[type="text"] { flex: 1 1 14rem; }
+.field { display: grid; gap: 0.25rem; justify-items: start; }
+.field label { font-weight: 600; }
+.choices { border: 0; margin: 0; padding: 0; display: grid; gap: 0.5rem; justify-items: start; }
+.choices legend { font-weight: 600; padding: 0; margin-bottom: 0.4rem; }
+.choices label { display: flex; align-items: center; gap: 0.5rem; }
+.message:empty { display: none; }
+.notice { border: 1px solid var(--warn); border-radius: 8px; padding: 1rem; display: grid; gap: 0.6rem; justify-items: start; }
+.notice .row { width: 100%; }
+
+/* The board is as large as the window allows, with room for the panel beside it. */
+.split { --size: min(100vh - 5.5rem, 100vw - 24rem); display: grid; grid-template-columns: var(--size) minmax(18rem, 34rem); gap: 1.25rem; padding: 1rem; justify-content: center; align-items: start; }
+.board-column { display: grid; gap: 0.4rem; justify-items: center; }
+.board-frame { position: relative; }
+.board { width: var(--size); height: var(--size); }
+.split:has(.palette) { --size: min(100vh - 13rem, 100vw - 24rem); }
+.panel { display: grid; gap: 0.9rem; align-content: start; }
+.status { font-size: 1.1rem; font-weight: 600; }
+.toggle { display: flex; align-items: center; gap: 0.5rem; }
+
+.palette { display: flex; justify-content: center; height: 3rem; width: auto; }
+.palette piece, .promotion piece { position: static; width: 3rem; height: 3rem; }
+.palette piece { cursor: grab; pointer-events: auto; }
+
+.promotion { position: absolute; inset: 0; z-index: 10; width: auto; height: auto; display: flex; flex-wrap: wrap; gap: 0.5rem; place-content: center; align-items: center; background: rgb(0 0 0 / 0.45); }
+.promotion button { padding: 0.4rem; background: var(--surface); }
+.promotion piece { display: block; }
+
+.feedback { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
+.feedback ul { padding-left: 1.2rem; }
+.feedback.inaccuracy h2 { color: var(--warn); }
+.feedback.mistake h2, .feedback.blunder h2 { color: var(--bad); }
+.feedback.best h2, .feedback.excellent h2, .feedback.good h2, .feedback.book h2 { color: var(--good); }
+.feedback .tally { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; }
+
+.moves { list-style: none; padding: 0; max-height: 14rem; overflow-y: auto; font-variant-numeric: tabular-nums; }
+.moves:empty { display: none; }
+.moves li { display: grid; grid-template-columns: 2.5rem 1fr 1fr; align-items: center; min-height: 1.9rem; }
+.moves .number { color: var(--muted); }
+.move { justify-self: start; border-color: transparent; background: none; padding: 0.1rem 0.4rem; margin-left: -0.45rem; }
+.mark { font-weight: 700; margin-left: 0.3rem; color: var(--good); }
+.tally .mark { margin-left: 0; }
+.mark.inaccuracy { color: var(--warn); }
+.mark.mistake, .mark.blunder { color: var(--bad); }
+
+.plan { padding-left: 1.3rem; display: grid; gap: 0.35rem; }
+.plan-details summary { cursor: pointer; font-weight: 600; }
+.plan-details .plan { margin-top: 0.5rem; }
+
+/* Narrow windows: board on top, panel below. */
+@media (max-width: 760px) {
+  .split { --size: min(100vw - 2rem, 100vh - 8rem); grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .split:has(.palette) { --size: min(100vw - 2rem, 100vh - 14rem); }
+  .panel { width: 100%; }
+}
+
+/* Chessground's board coordinates are tiny by default. */
+.cg-wrap coords { font-size: 12px; font-weight: 600; opacity: 1; }
+.cg-wrap coords coord { text-transform: none; }

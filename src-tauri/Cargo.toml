@@ -1,0 +1,15 @@
+[package]
+name = "chess-trainer"
+description = "Practice chess endgames and openings against Stockfish"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+tauri = { version = "2.13.1", features = [] }
+trainer-core = { version = "0.1.0", path = "../crates/trainer-core" }
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }

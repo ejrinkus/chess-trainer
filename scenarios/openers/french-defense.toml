@@ -1,0 +1,45 @@
+kind = "opener"
+title = "French Defense"
+summary = "Solid pawns, and a counterattack on White's center."
+order = 3
+student = "black"
+
+plan = [
+  "Attack White's pawn chain at its base with ...c5, and later at its head with ...f6.",
+  "Find a job for the bishop on c8. It's often traded or rerouted, because the e6 pawn blocks it.",
+  "Put pressure on d4 with the queen on b6 and knights on c6 and f5.",
+]
+
+[[lines]]
+name = "Advance Variation"
+summary = "White has space. You have a clear target on d4, and the knight is on its way to f5 to attack it."
+moves = "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6"
+
+[[lines]]
+name = "Winawer Variation"
+summary = "You gave up the dark-squared bishop to damage White's queenside pawns. The game gets sharp from here."
+moves = "e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7"
+
+[[lines]]
+name = "Exchange Variation"
+summary = "The pawns are symmetrical and your light-squared bishop is free. The better plan wins, not the opening."
+moves = "e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O"
+
+[notes]
+"e4" = "White takes the center and opens lines."
+"e4 e6" = "Prepares ...d5 with a pawn ready to recapture."
+"e4 e6 d4 d5" = "Challenges e4 at once. White has to push, protect or trade."
+"e4 e6 d4 d5 e5" = "White gains space, but the pawn on d4 becomes the base of the chain and a target."
+"e4 e6 d4 d5 e5 c5" = "Hits the base of the pawn chain. This is the main idea of the French."
+"e4 e6 d4 d5 e5 c5 c3 Nc6" = "Develops and attacks d4 a second time."
+"e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6" = "Attacks d4 again and also looks at b2."
+"e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4" = "Trades so that d4 has no pawn left to protect it."
+"e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Be2 cxd4 cxd4 Nh6" = "Heads for f5, where the knight attacks d4 once more."
+"e4 e6 d4 d5 Nc3 Bb4" = "Pins the knight, so e4 is really under attack."
+"e4 e6 d4 d5 Nc3 Bb4 e5 c5" = "Attacks the center while the knight is still pinned."
+"e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+" = "Gives White doubled c-pawns, which are long-term targets."
+"e4 e6 d4 d5 Nc3 Bb4 e5 c5 a3 Bxc3+ bxc3 Ne7" = "Develops without blocking the c-pawn, and gets ready for ...Nf5 or ...Nbc6."
+"e4 e6 d4 d5 exd5 exd5" = "Recaptures with the pawn, which finally opens the c8 bishop's diagonal."
+"e4 e6 d4 d5 exd5 exd5 Nf3 Nf6" = "Natural development towards castling."
+"e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6" = "An active square, aimed at White's kingside."
+"e4 e6 d4 d5 exd5 exd5 Nf3 Nf6 Bd3 Bd6 O-O O-O" = "Both kings are safe. Next, develop with ...Bg4 or ...Re8."

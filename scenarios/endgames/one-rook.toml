@@ -1,0 +1,48 @@
+kind = "endgame"
+title = "One rook"
+summary = "Box the king in, then use your own king to push it to the edge."
+order = 2
+student = "white"
+max_moves = 16
+
+plan = [
+  "Cut the king off with the rook, so it lives in a box.",
+  "Walk your king towards it. The rook can't do this alone.",
+  "When the kings face each other, a rook check from the side drives the king back a rank.",
+  "If the kings don't face each other yet, make a waiting move with the rook along its line.",
+  "Mate comes on the edge, with the kings facing each other.",
+]
+
+positions = [
+  { name = "Open board", fen = "8/8/8/4k3/8/8/8/R3K3 w - - 0 1" },
+  { name = "King on the edge", fen = "3k4/8/8/4K3/8/8/8/7R w - - 0 1" },
+]
+
+[[phases]]
+title = "Rook under attack"
+advice = "Move the rook far along the line it's guarding, so that the box stays closed."
+when = { loose_piece = true }
+
+[[phases]]
+title = "Mate on the edge"
+advice = "You want the kings facing each other with the rook checking along the edge. If the enemy king isn't opposite yours, make a rook move that waits for it to step there."
+when = { edge_distance_max = 0, king_distance_max = 2 }
+
+[[phases]]
+title = "Kings face each other"
+advice = "This is the moment to check from the side. Your king blocks the way forward, so the enemy king must step back."
+when = { opposition = true }
+
+[[phases]]
+title = "Bring the king"
+advice = "The rook has done what it can. March your king towards the enemy king, and only move the rook if it's attacked or can shrink the box."
+when = { room_max = 40, king_distance_min = 3 }
+
+[[phases]]
+title = "Cut the king off"
+advice = "Place the rook on the rank or file next to the enemy king, so it can't cross. A smaller box means a faster win."
+when = { king_distance_min = 3 }
+
+[[phases]]
+title = "Squeeze the box"
+advice = "Shrink the box whenever the rook can do it safely. If it can't, improve your king or make a waiting move with the rook."
