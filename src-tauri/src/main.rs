@@ -3,6 +3,9 @@
 
 //! The desktop shell. Each command forwards to [`Trainer`], which has all the logic.
 
+#[cfg(target_os = "linux")]
+mod titlebar;
+
 use std::sync::Arc;
 
 use serde::Serialize;
@@ -155,6 +158,9 @@ fn exit(app: AppHandle) {
 fn main() {
     tauri::Builder::default()
         .setup(|app| {
+            #[cfg(target_os = "linux")]
+            titlebar::show_window_buttons();
+
             let config_dir = app.path().app_config_dir().ok();
             let trainer = Trainer::new(config_dir);
             if let Some(window) = app.get_webview_window("main") {
