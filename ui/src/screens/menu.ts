@@ -2,8 +2,8 @@ import { api, toApiError, type Catalog } from "../api";
 import { button, h, setChildren } from "../dom";
 import { engineStatus } from "../engine";
 import { header, show } from "../nav";
+import { showSettings } from "../settings";
 import { showGame } from "./game";
-import { showSettings } from "./settings";
 import { showSetup } from "./setup";
 
 export function showMenu() {
@@ -17,7 +17,7 @@ export function showMenu() {
         { "aria-label": "Main menu" },
         button("Play", startPlay, "primary big"),
         button("Train", showTraining, "big"),
-        button("Settings", showSettings, "big"),
+        button("Settings", () => void showSettings(), "big"),
         button("Exit", () => void api.exit(), "big"),
       ),
     ),

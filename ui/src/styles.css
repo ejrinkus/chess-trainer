@@ -47,6 +47,14 @@ button.quiet { background: none; border-color: transparent; }
 .bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; border-bottom: 1px solid var(--line); }
 .bar h1 { font-size: 1.15rem; }
 
+.gear { margin-left: auto; padding: 0.4rem; }
+.gear svg { display: block; }
+
+.settings { padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--ground); color: var(--ink); }
+.settings::backdrop { background: rgb(0 0 0 / 0.45); }
+.settings-body { display: grid; gap: 1.25rem; padding: 1.25rem 1.5rem; }
+.settings h1 { font-size: 1.25rem; }
+
 .menu { min-height: 100vh; display: grid; place-content: center; gap: 2rem; text-align: center; }
 .menu h1 { font-size: 2.5rem; line-height: 1.1; }
 .menu nav { display: grid; gap: 0.75rem; }
@@ -73,6 +81,9 @@ button.big { font-size: 1.2rem; padding: 0.7rem 5rem; }
 
 /* The board is as large as the window allows, with room for the panel beside it. */
 .split { --size: min(100vh - 5.5rem, 100vw - 24rem); display: grid; grid-template-columns: var(--size) minmax(18rem, 34rem); gap: 1.25rem; padding: 1rem; justify-content: center; align-items: start; }
+/* When the board shrinks, chessground's hidden drag image can stay behind at its old
+   position. Clip it, so it doesn't make the page scroll. */
+.split { overflow: clip; min-height: calc(100vh - 3.6rem); }
 .board-column { display: grid; gap: 0.4rem; justify-items: center; }
 .board-frame { position: relative; }
 .board { width: var(--size); height: var(--size); }
