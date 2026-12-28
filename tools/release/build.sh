@@ -4,7 +4,7 @@
 #   tools/release/build.sh linux|windows|macos|android|ios
 #
 # Each desktop platform has to be built on that platform (Windows from Git Bash), iOS on a Mac,
-# and Android anywhere that has the Android SDK and NDK. Run `npm ci` first.
+# and Android anywhere that has the Android SDK and NDK. Needs jq. Run `npm ci` first.
 #
 # Android files are signed with the key in ANDROID_KEYSTORE_BASE64 (a PKCS #12 or JKS keystore)
 # and ANDROID_KEYSTORE_PASSWORD. Without them a throwaway key is used, unless RELEASE=true.
@@ -12,7 +12,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 platform=${1:-}
-version=$(tools/release/version.sh)
+version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+version=${version%$'\r'} # jq ends lines the Windows way there
 dist=$PWD/target/dist
 gen=src-tauri/gen
 temp=$(mktemp -d)
