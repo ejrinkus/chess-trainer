@@ -328,7 +328,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
 name = "chess-trainer"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "gtk",
  "serde",
@@ -3308,7 +3308,7 @@ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
 name = "trainer-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "fastrand",
  "include_dir",

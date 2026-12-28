@@ -4,7 +4,8 @@ Each `.toml` file is one scenario, and each directory is a group on the Train sc
 Drop in a file and it appears; no code changes are needed.
 
 Files here are built into the app. You can also add your own without rebuilding, in
-`~/.config/io.github.ejrinkus.chess-trainer/scenarios/<group>/<name>.toml` on Linux. A file
+`~/.config/io.github.ejrinkus.chess-trainer/scenarios/<group>/<name>.toml` on Linux. A copy
+unpacked from a release uses the `scenarios` folder next to the program instead. A file
 with the same group and name as a built-in one replaces it. Mistakes are reported on the
 Train screen, and `cargo test` checks the built-in files.
 

@@ -277,6 +277,10 @@ impl Trainer {
     // --- Engine -----------------------------------------------------------
 
     fn engine_path(&self) -> Result<PathBuf> {
+        // iOS never lets an app start another program, and Android only if it's in the package.
+        if cfg!(any(target_os = "android", target_os = "ios")) {
+            return Err(Error::NoEngineSupport);
+        }
         let chosen = lock(&self.settings)
             .engine_path
             .clone()
@@ -574,5 +578,20 @@ impl Trainer {
             };
             coach::summarize(s, &reviews, Some(score)).ok_or(Error::Stale)
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Settings;
+
+    #[test]
+    fn released_settings_file_lists_the_defaults() {
+        let released = include_str!("../../../tools/release/settings.toml");
+        let defaults = toml::to_string(&Settings::default()).unwrap();
+        assert_eq!(
+            released.parse::<toml::Table>().unwrap(),
+            defaults.parse::<toml::Table>().unwrap()
+        );
     }
 }

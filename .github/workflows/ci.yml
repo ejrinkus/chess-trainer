@@ -1,0 +1,176 @@
+# Every commit on a pull request is tested and built for each platform. When one is merged to
+# main, the same checks run again, and then the commit is tagged and released.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # A new commit replaces the run for the previous one, but releases never cancel each other.
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  version:
+    name: Version was raised
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      # The first parent is the tip of main for a pull request, and the previous commit on main.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: check
+        run: |
+          version=$(tools/release/version.sh check HEAD^1)
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+
+  test:
+    name: Tests and lints
+    runs-on: ubuntu-24.04
+    env:
+      CHESS_TRAINER_ENGINE: ${{ github.workspace }}/target/stockfish/stockfish
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+      - &node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - &rust
+        name: Install Rust
+        run: rustup toolchain install
+      - &rust-cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - &linux-libraries
+        name: Install Tauri's system libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libwebkit2gtk-4.1-dev librsvg2-dev
+      - name: Install Stockfish
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/stockfish.tar.gz" https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-linux-x86-64-universal.tar.gz
+          echo "9defc0d4e55d49c65a6d042f3e571a39fcea499ade6dbe741b53b8c65e03611f  $RUNNER_TEMP/stockfish.tar.gz" | sha256sum --check
+          mkdir -p "$(dirname "$CHESS_TRAINER_ENGINE")"
+          tar -xzf "$RUNNER_TEMP/stockfish.tar.gz" -C "$RUNNER_TEMP"
+          cp "$RUNNER_TEMP"/stockfish/stockfish-linux-* "$CHESS_TRAINER_ENGINE"
+          # The engine tests pass without testing anything if the engine is missing.
+          "$CHESS_TRAINER_ENGINE" quit
+      - run: npm ci
+      - run: npm run build
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  desktop:
+    name: Build for ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: linux, os: ubuntu-24.04 }
+          - { platform: windows, os: windows-2025 }
+          - { platform: macos, os: macos-26 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - *checkout
+      - *node
+      - *rust
+      - *rust-cache
+      - *linux-libraries
+      - run: npm ci
+      - run: tools/release/build.sh ${{ matrix.platform }}
+      # Linux is tested in its own job, with an engine.
+      - if: matrix.platform != 'linux'
+        run: cargo test --workspace --locked
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.platform }}
+          path: target/dist/*
+          if-no-files-found: error
+
+  android:
+    name: Build for android
+    runs-on: ubuntu-24.04
+    steps:
+      - *checkout
+      - *node
+      - *rust
+      - *rust-cache
+      - run: npm ci
+      - run: tools/release/build.sh android
+        env:
+          RELEASE: ${{ github.event_name == 'push' }}
+          # Pull requests are signed with a throwaway key, so they never see the real one.
+          ANDROID_KEYSTORE_BASE64: ${{ github.event_name == 'push' && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ github.event_name == 'push' && secrets.ANDROID_KEYSTORE_PASSWORD || '' }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android
+          path: target/dist/*
+          if-no-files-found: error
+
+  ios:
+    name: Build for ios
+    runs-on: macos-26
+    steps:
+      - *checkout
+      - *node
+      - *rust
+      - *rust-cache
+      - run: npm ci
+      - run: tools/release/build.sh ios
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios
+          path: target/dist/*
+          if-no-files-found: error
+
+  # The one check for a branch ruleset to require, so that it doesn't have to list every job.
+  passed:
+    name: All checks passed
+    if: always()
+    needs: [version, test, desktop, android, ios]
+    runs-on: ubuntu-24.04
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')
+        run: exit 1
+
+  release:
+    name: Release
+    if: github.event_name == 'push'
+    needs: [version, passed]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      # This also creates the tag.
+      - name: Tag the commit and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.version.outputs.version }}
+          INSTALL: ${{ github.server_url }}/${{ github.repository }}#install
+        run: >-
+          gh release create "$TAG" dist/*
+          --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$TAG"
+          --generate-notes --notes "See [how to install it]($INSTALL)."
