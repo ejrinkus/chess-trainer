@@ -2,7 +2,10 @@ import { api, toApiError, type EngineInfo } from "./api";
 import { button, h, preference, setChildren } from "./dom";
 
 /** Shows whether Stockfish is ready, with a way to fix it when it isn't. */
-export function engineStatus(onReady?: (info: EngineInfo) => void): HTMLElement {
+export function engineStatus(
+  onReady?: (info: EngineInfo) => void,
+  onUnsupported?: () => void,
+): HTMLElement {
   const box = h("section", { class: "engine", "aria-live": "polite" });
 
   const ready = (info: EngineInfo) => {
@@ -61,7 +64,11 @@ export function engineStatus(onReady?: (info: EngineInfo) => void): HTMLElement 
     try {
       ready(await api.engineInfo());
     } catch (e) {
-      missing(toApiError(e).message);
+      const error = toApiError(e);
+      if (error.kind !== "unsupported") return missing(error.message);
+      box.className = "engine notice";
+      setChildren(box, h("p", {}, error.message));
+      onUnsupported?.();
     }
   };
   void check();

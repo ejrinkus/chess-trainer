@@ -19,6 +19,11 @@ pub mod trainer;
 pub enum Error {
     #[error("{0}")]
     Engine(String),
+    #[error(
+        "Training isn't available on phones and tablets yet, because it needs Stockfish. \
+         You can still play a two-player game."
+    )]
+    NoEngineSupport,
     #[error("{0}")]
     Invalid(String),
     #[error("There is no game in progress.")]

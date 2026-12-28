@@ -109,7 +109,8 @@ export interface TrainingOptions {
 
 export interface ApiError {
   /** "stale": the game moved on while the engine was thinking. Safe to ignore. */
-  kind: "engine" | "stale" | "invalid";
+  /** "unsupported": this device can't run an engine at all. */
+  kind: "engine" | "unsupported" | "stale" | "invalid";
   message: string;
 }
 

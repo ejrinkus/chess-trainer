@@ -13,7 +13,30 @@ live feedback on your moves and hints that explain themselves.
 - **Settings:** theme (light, dark or system) and text size. Also under the gear on every screen.
   - **Theme**: light, dark, or follow the system settings
 
-## Setup
+## Install
+
+Download the file for your system from the
+[latest release](https://github.com/ejrinkus/chess-trainer/releases/latest).
+
+- **Windows:** unpack the `.zip` and run `chess-trainer.exe`. The app isn't signed, so Windows may
+  warn you the first time: choose *More info*, then *Run anyway*. It needs WebView2, which is part
+  of Windows 11 and up-to-date copies of Windows 10.
+- **macOS:** unpack the `.tar.gz`. The app isn't notarized by Apple, so macOS blocks it until you
+  run `xattr -dr com.apple.quarantine "Chess Trainer.app"` in the unpacked folder.
+- **Linux:** unpack the `.tar.gz` and run `chess-trainer`. It needs WebKitGTK 4.1 and GTK 3
+  (`webkit2gtk-4.1` on Arch, `libwebkit2gtk-4.1-0` on Debian and Ubuntu).
+- **Android:** open the `.apk`, and allow installing from that source when asked.
+- **iOS:** the `.ipa` is unsigned. Sign and install it with a tool such as AltStore or Sideloadly.
+
+To train on a computer you also need **Stockfish**, from
+[stockfishchess.org](https://stockfishchess.org/download/). Put it on your `PATH` as `stockfish`,
+or enter its location on the Train screen. Two-player games work without it. Training isn't
+available on phones and tablets yet.
+
+On a computer, settings are saved in `settings.toml` next to the program, and your own scenarios
+can go in `scenarios`. To update, copy both to the new version's folder.
+
+## Setup for development
 
 You need:
 
@@ -21,9 +44,7 @@ You need:
 - **Node.js** 22.12 or newer, with npm.
 - **Tauri's system libraries.** On Arch: `sudo pacman -S --needed webkit2gtk-4.1 gtk3 librsvg base-devel`.
   For other systems see [Tauri's prerequisites](https://tauri.app/start/prerequisites/).
-- **Stockfish**, from [stockfishchess.org](https://stockfishchess.org/download/). Put it on
-  your `PATH` as `stockfish`, or enter its location on the Train screen. Two-player games
-  work without it.
+- **Stockfish**, as above.
 
 Then:
 
@@ -47,7 +68,8 @@ Each scenario is one TOML file. See [scenarios/README.md](scenarios/README.md).
 | `crates/trainer-core/src/features.rs`, `coach.rs` | Turn positions and engine scores into explanations |
 | `crates/trainer-core/src/trainer.rs` | The interface that the app calls |
 | `scenarios` | The endgames and openings |
-| `src-tauri` | The desktop window; forwards commands to `trainer-core` |
+| `src-tauri` | The app's window; forwards commands to `trainer-core` |
+| `tools/release` | Builds the release files. Its [README](tools/release/README.md) explains releases |
 | `ui` | The interface, in TypeScript with [chessground](https://github.com/lichess-org/chessground) |
 
 Run the checks with:

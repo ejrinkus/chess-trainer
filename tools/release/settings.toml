@@ -1,0 +1,6 @@
+# Chess Trainer's settings. The app rewrites this file when you change something, and your own
+# scenarios can go in the scenarios folder. If this file is missing, the app keeps both in your
+# user configuration folder instead.
+
+theme = "system"      # "system", "light" or "dark"
+text_size = "small"   # "small", "medium", "large" or "extra-large"

@@ -32,7 +32,7 @@ export function showTraining() {
   const list = h("div", { class: "groups" });
   show([
     header("Train", { label: "Menu", go: showMenu }),
-    h("div", { class: "page" }, engineStatus(), list),
+    h("div", { class: "page" }, engineStatus(undefined, () => list.remove()), list),
   ]);
   api.catalog().then(
     (catalog) => renderCatalog(list, catalog),
