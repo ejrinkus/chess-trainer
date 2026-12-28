@@ -19,7 +19,15 @@ temp=$(mktemp -d)
 trap 'rm -rf "${temp:?}"' EXIT
 mkdir -p "$dist"
 
+# The mobile builds don't read the version from Cargo.toml by themselves.
+config="{\"version\":\"$version\"}"
+
 tauri() { npx --no-install tauri "$@"; }
+
+# Fails unless a finished mobile package has the right version: check_version ACTUAL
+check_version() {
+  [[ $1 == "$version" ]] || { echo "the package has version '$1', not $version" >&2; exit 1; }
+}
 
 # Packs a desktop program with its settings and scenarios: pack NAME PROGRAM
 pack() {
@@ -39,7 +47,7 @@ pack() {
 # Creates the native project if needed, with the app's icon instead of Tauri's.
 prepare_mobile() {
   local os=$1 project=$2
-  [[ -d $gen/$project ]] || tauri "$os" init --ci
+  [[ -d $gen/$project ]] || tauri "$os" init --ci --config "$config"
   # Tauri finds the native projects relative to this directory, so it has to be in src-tauri.
   tauri icon src-tauri/icon.svg --output src-tauri/icons-mobile
 }
@@ -64,33 +72,37 @@ sign_apk() {
   "$tools/apksigner" sign --ks "$key" --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
     --out "$temp/signed.apk" "$1"
   "$tools/apksigner" verify "$temp/signed.apk"
+  check_version "$("$tools/aapt2" dump badging "$temp/signed.apk" |
+    sed -n "s/^package:.* versionName='\([^']*\)'.*/\1/p")"
   mv "$temp/signed.apk" "$2"
 }
 
 case $platform in
   linux)
-    tauri build --no-bundle -- --locked
+    tauri build --no-bundle --config "$config" -- --locked
     pack "linux-$(uname -m)" target/release/chess-trainer
     ;;
   windows)
-    tauri build --no-bundle -- --locked
+    tauri build --no-bundle --config "$config" -- --locked
     pack windows-x86_64 target/release/chess-trainer.exe
     ;;
   macos)
     rustup target add aarch64-apple-darwin x86_64-apple-darwin
-    tauri build --target universal-apple-darwin --bundles app -- --locked
+    tauri build --target universal-apple-darwin --bundles app --config "$config" -- --locked
     pack macos-universal "target/universal-apple-darwin/release/bundle/macos/Chess Trainer.app"
     ;;
   android)
     export NDK_HOME=${NDK_HOME:-${ANDROID_NDK_HOME:?set this to the NDK directory}}
     prepare_mobile android android
-    tauri android build --ci --apk --target aarch64 armv7 x86_64 -- --locked
+    tauri android build --ci --apk --target aarch64 armv7 x86_64 --config "$config" -- --locked
     sign_apk "$gen/android/app/build/outputs/apk/universal/release/app-universal-release-unsigned.apk" \
       "$dist/chess-trainer-v$version-android.apk"
     ;;
   ios)
     prepare_mobile ios apple
-    tauri ios build --ci --no-sign --target aarch64 -- --locked
+    tauri ios build --ci --no-sign --target aarch64 --config "$config" -- --locked
+    unzip -q "$gen"/apple/build/arm64/*.ipa -d "$temp/ipa"
+    check_version "$(plutil -extract CFBundleShortVersionString raw "$temp"/ipa/Payload/*.app/Info.plist)"
     cp "$gen"/apple/build/arm64/*.ipa "$dist/chess-trainer-v$version-ios-unsigned.ipa"
     ;;
   *)
